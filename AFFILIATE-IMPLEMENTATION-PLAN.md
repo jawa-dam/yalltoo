@@ -161,3 +161,23 @@ These are proposed contracts, not claims that endpoints already exist. Final pat
 ## Launch rule
 
 This branch initially records the approved plan and audit findings. Do not deploy a public affiliate signup flow that appears to accept real affiliates, and do not issue real commissions or payouts, until the backend, data store, provider integrations, terms and acceptance tests are implemented and verified.
+
+
+## Cross-repository payment backend discovery
+
+A separate audit of `jawa-dam/gei-mountain-ocean` found the existing PayPal server-side implementation:
+
+- `api/paypal/create-order.js`
+- `api/paypal/capture-order.js`
+- `api/paypal/webhook.js`
+- `api/_lib/paypal-ledger.js`
+- `api/_lib/economy-authority.js`
+- Root `vercel.json` and Node package configuration
+
+The PayPal webhook verifies events with PayPal's webhook-signature verification endpoint and validates completed captures against the canonical GEI pack catalog. The current Redis ledger is specifically an entitlement/economy ledger (keys and record shapes are GEI entitlement-oriented), not a general affiliate commission ledger.
+
+**Architecture refinement:** Keep `jawa-dam/yalltoo` as the selected source repository for the public affiliate pages, user experience and affiliate-specific frontend. Do not duplicate the existing PayPal checkout. The affiliate commission service should integrate with the verified existing PayPal backend in `jawa-dam/gei-mountain-ocean` or a backend explicitly selected after deployment review. Extend the existing backend carefully with separate affiliate records and ledger namespaces; do not repurpose entitlement records or modify canonical GEI pack authority to represent book sales.
+
+The existing PayPal webhook and capture paths are good integration points, but commission issuance must be a separate, idempotent side effect after validated capture. It must not block or corrupt existing entitlement fulfillment. Refund/dispute event handling and the exact product/order metadata needed to calculate book and other product commissions still require implementation and tests.
+
+No Payhip integration was located in the audited YallToo root repository or the inspected PayPal backend files. Payhip capability and account settings remain to be verified separately.

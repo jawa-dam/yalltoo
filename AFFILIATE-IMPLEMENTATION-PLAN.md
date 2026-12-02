@@ -25,7 +25,7 @@ There is a nested `gei-crew-bot/` Vercel application with its own API, package m
 
 The repository README describes a static, mobile-first application shell. The homepage canonical URL currently points to the GitHub Pages address, while repository metadata lists a Vercel homepage. Confirm the actual production domain and deployment target before adding routes or changing deployment configuration.
 
-**Critical:** Do not assume that the PayPal Commerce, Redis, entitlement, or Payhip integrations mentioned in earlier project history live in this repository. Locate and verify the active production payment backend and secrets configuration before wiring affiliate commissions into live purchases. Never copy secrets into this repository.
+**Critical:** Do not assume that the PayPal Commerce, Redis, entitlement, or Payhip integrations mentioned in earlier project history live in this repository. The Payhip seller affiliate feature and webhook support have now been verified in Payhip's official documentation. Configure the actual Payhip seller account before publishing signup links. Locate and verify the active production payment backend and secrets configuration before wiring affiliate commissions into live purchases. Never copy secrets into this repository.
 
 ## Recommended architecture
 
@@ -138,7 +138,7 @@ These are proposed contracts, not claims that endpoints already exist. Final pat
 2. **Architecture approval:** choose the durable database and confirm the backend deployment location. Do not add a second competing payment backend.
 3. **Core affiliate service:** accounts, referral codes, attribution, product mapping, commission ledger and admin controls.
 4. **PayPal integration:** verified events, idempotency, refunds and regression tests against existing checkout/entitlements.
-5. **Payhip integration:** configure native affiliates and implement secure transaction reconciliation; automate only through verified supported capabilities.
+5. **Payhip integration:** use Payhip's native seller affiliate program for Payhip-hosted products. Configure 50% per product (or all products), use Payhip's 30-day last-touch attribution, and use its monthly affiliate sales report for manual payout reconciliation. Add a YallToo-branded affiliate landing page that links to the merchant's actual Payhip affiliate signup URL once supplied. Do not duplicate Payhip's attribution engine for Payhip checkout.
 6. **Dashboards:** public program page, affiliate dashboard and admin command center.
 7. **Payouts:** manual approval first; automate only after PayPal Payouts eligibility is verified.
 8. **Certification and launch:** financial reconciliation, security tests, accessibility/mobile checks, deployment preview, controlled pilot, then public launch.

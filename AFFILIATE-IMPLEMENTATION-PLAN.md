@@ -1,6 +1,6 @@
 # YallToo Affiliate Network — Implementation Plan
 
-**Status:** Architecture and integration plan; implementation not yet enabled  
+**Status:** Payhip-native affiliate landing page and homepage CTA committed on the feature branch; custom multi-channel commission backend remains unimplemented  
 **Target repository:** `jawa-dam/yalltoo`  
 **Base branch:** `main`  
 **Feature branch:** `feature/yalltoo-affiliate-network`
@@ -138,7 +138,7 @@ These are proposed contracts, not claims that endpoints already exist. Final pat
 2. **Architecture approval:** choose the durable database and confirm the backend deployment location. Do not add a second competing payment backend.
 3. **Core affiliate service:** accounts, referral codes, attribution, product mapping, commission ledger and admin controls.
 4. **PayPal integration:** verified events, idempotency, refunds and regression tests against existing checkout/entitlements.
-5. **Payhip integration:** use Payhip's native seller affiliate program for Payhip-hosted products. Configure 50% per product (or all products), use Payhip's 30-day last-touch attribution, and use its monthly affiliate sales report for manual payout reconciliation. Add a YallToo-branded affiliate landing page that links to the merchant's actual Payhip affiliate signup URL once supplied. Do not duplicate Payhip's attribution engine for Payhip checkout.
+5. **Payhip integration:** use Payhip's native seller affiliate program for Payhip-hosted products. Configure 50% per product (or all products), use Payhip's 30-day last-touch attribution, and use its monthly affiliate sales report for manual payout reconciliation. A YallToo-branded affiliate landing page now links to the supplied Payhip affiliate signup URL: `https://payhip.com/auth/register/af6affa00027ddd`. The homepage CTA links to `affiliates.html`. Before public launch, confirm Payhip is configured to assign 50% to each intended product (or all eligible products) after approving affiliates. Do not duplicate Payhip's attribution engine for Payhip checkout.
 6. **Dashboards:** public program page, affiliate dashboard and admin command center.
 7. **Payouts:** manual approval first; automate only after PayPal Payouts eligibility is verified.
 8. **Certification and launch:** financial reconciliation, security tests, accessibility/mobile checks, deployment preview, controlled pilot, then public launch.
@@ -160,7 +160,7 @@ These are proposed contracts, not claims that endpoints already exist. Final pat
 
 ## Launch rule
 
-This branch initially records the approved plan and audit findings. Do not deploy a public affiliate signup flow that appears to accept real affiliates, and do not issue real commissions or payouts, until the backend, data store, provider integrations, terms and acceptance tests are implemented and verified.
+The static Payhip-native affiliate landing page may be published once the seller confirms the 50% rate is configured for the intended Payhip products and the approval workflow is ready. This page sends applicants to Payhip; it does not create a Y'all Too-owned affiliate account system. Do not advertise custom Y'all Too/PayPal affiliate tracking, a custom affiliate dashboard, or automated payouts until the separate backend, data store, provider integrations, terms and acceptance tests are implemented and verified.
 
 
 ## Cross-repository payment backend discovery
@@ -181,3 +181,8 @@ The PayPal webhook verifies events with PayPal's webhook-signature verification 
 The existing PayPal webhook and capture paths are good integration points, but commission issuance must be a separate, idempotent side effect after validated capture. It must not block or corrupt existing entitlement fulfillment. Refund/dispute event handling and the exact product/order metadata needed to calculate book and other product commissions still require implementation and tests.
 
 No Payhip integration was located in the audited YallToo root repository or the inspected PayPal backend files. Payhip capability and account settings remain to be verified separately.
+
+
+## Supplied Payhip affiliate signup URL
+
+The seller supplied `https://payhip.com/auth/register/af6affa00027ddd`. It is wired into `affiliates.html` as the application CTA. The Payhip registration page could not be independently inspected through the browsing tool during this turn, so confirm it while logged out/incognito before launch. The page copy accurately explains Payhip's documented 30-day last-touch attribution and that the seller, not Payhip, handles affiliate payouts.
